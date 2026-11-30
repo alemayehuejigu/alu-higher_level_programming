@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Execute Python code supplied in the PYCODE environment variable.
+# Usage: export PYCODE='print("Hello")' && ./1-run_inline
+
+if [[ -z "${PYCODE}" ]]; then
+  echo "Error: PYCODE environment variable is not set."
+  exit 1
+fi
+
+python3 -c "${PYCODE}"
