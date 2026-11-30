@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Executes the Python script specified in the environment variable PYFILE
+# Usage: export PYFILE=script.py && ./0-run
+
+if [[ -z "${PYFILE}" ]]; then
+  echo "Error: PYFILE environment variable is not set."
+  exit 1
+fi
+
+if [[ ! -f "${PYFILE}" ]]; then
+  echo "Error: Python file '${PYFILE}' does not exist."
+  exit 1
+fi
+
+python3 "${PYFILE}"
